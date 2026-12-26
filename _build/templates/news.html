@@ -1,15 +1,15 @@
 {% extends "base.html" %}
 {% block content %}
-<section class="banner{% if b_img %} bp{% endif %}">
+<section class="banner">
   <div class="pattern"></div>
-  <div class="wrap">
+  <div class="wrap{% if b_img %} bp{% endif %}">
     <div>
       <div class="crumb">{% for c in crumb %}{% if not loop.last %}<a href="{{ base }}{{ c[1] }}">{{ c[0] }}</a><span>/</span>{% else %}<span>{{ c[0] }}</span>{% endif %}{% endfor %}</div>
       <h1>{{ h1 }}</h1>
       <p class="b-sub">{{ b_sub }}</p>
       <div class="b-meta">{% for m in b_meta %}<span>{{ m }}</span>{% endfor %}<span>共 <b>{{ total }}</b> 篇</span></div>
     </div>
-    {% if b_img %}<div class="b-img"><img src="{{ base }}/assets/img/b/{{ b_img }}.webp" alt="{{ h1 }}" width="900" height="675"></div>{% endif %}
+    {% if b_img %}<div class="b-img"><img src="{{ base }}/assets/img/b/{{ b_img }}.webp" alt="{{ h1 }}" width="900" height="675"><span class="b-brand">济南能华机电设备有限公司<em>18766446695</em></span></div>{% endif %}
   </div>
 </section>
 <div class="layout">

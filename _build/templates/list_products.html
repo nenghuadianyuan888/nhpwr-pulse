@@ -9,7 +9,7 @@
       <p class="b-sub">{{ banner_sub }}</p>
       <div class="b-meta"><span>{% if lang=='zh' %}共{% else %}Total{% endif %} <b>{{ total }}</b> {% if lang=='zh' %}个型号{% else %}models{% endif %}</span><span>{% if lang=='zh' %}更新{% else %}Updated{% endif %} <b>{{ stat.content_date }}</b></span></div>
     </div>
-    {% if cat %}<div class="b-img"><img src="{{ base }}/assets/img/{{ cat.img }}.webp" alt="{% if lang=='zh' %}{{ cat.name }} 实拍{% else %}{{ cat.en }} - workshop photo{% endif %}" width="900" height="675"></div>{% endif %}
+    {% if cat %}<div class="b-img"><img src="{{ base }}/assets/img/{{ cat.img }}.webp" alt="{% if lang=='zh' %}{{ cat.name }} 实拍{% else %}{{ cat.en }} - workshop photo{% endif %}" width="900" height="675"><span class="b-brand">济南能华机电设备有限公司<em>18766446695</em></span></div>{% endif %}
   </div>
 </section>
 

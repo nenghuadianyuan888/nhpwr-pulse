@@ -383,3 +383,24 @@ ul,ol{list-style:none}
 
 .aside-list a{color:#33475c}
 .aside-list a:hover{color:var(--acc2)}
+
+/* ---------- banner 图片角标（公司名 + 联系电话） ---------- */
+.b-img{position:relative}
+.b-img .b-brand{position:absolute;left:12px;bottom:10px;display:inline-flex;align-items:center;
+  font-size:12px;line-height:1;letter-spacing:.4px;color:#fff;background:rgba(8,22,36,.62);
+  padding:7px 11px;border-radius:3px;border:1px solid rgba(255,255,255,.16)}
+.b-img .b-brand em{font-style:normal;color:#8fe3ee;margin-left:10px;font-family:"DIN Alternate",Arial}
+.banner .b-img img{max-height:440px;object-fit:cover}
+@media(max-width:900px){.banner .b-img{display:none}}
+
+/* ---------- 新闻列表行布局修正（避免摘要被挤进 112px 首列） ---------- */
+.news-row{grid-template-columns:112px minmax(0,1fr);column-gap:22px;row-gap:0;align-items:start}
+.news-row > .nc-meta{grid-column:1;grid-row:1 / span 2;flex-direction:column;gap:6px;margin-top:2px}
+.news-row > .nc-title{grid-column:2;grid-row:1;display:block;margin:0}
+.news-row > .nc-exc{grid-column:2;grid-row:2;margin:6px 0 0}
+@media(max-width:900px){
+  .news-row{grid-template-columns:1fr}
+  .news-row > .nc-meta{grid-column:1;grid-row:1;flex-direction:row}
+  .news-row > .nc-title{grid-column:1;grid-row:2}
+  .news-row > .nc-exc{grid-column:1;grid-row:3}
+}
