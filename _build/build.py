@@ -775,6 +775,10 @@ class Builder:
             k = open(kf).read().strip()
             open(os.path.join(self.out, '%s.txt' % k), 'w', encoding='utf-8').write(k)
 
+        # Bing 站长平台站点验证文件（勿删）
+        open(os.path.join(self.out, 'BingSiteAuth.xml'), 'w', encoding='utf-8').write(
+            '<?xml version="1.0"?>\n<users>\n\t<user>5DA1AF5C8B8A709EBDC27DA0A48F680B</user>\n</users>\n')
+
         open(os.path.join(self.out, 'robots.txt'), 'w', encoding='utf-8').write(
             'User-agent: *\nAllow: /\n\n'
             'User-agent: GPTBot\nAllow: /\n\nUser-agent: ClaudeBot\nAllow: /\n\n'
