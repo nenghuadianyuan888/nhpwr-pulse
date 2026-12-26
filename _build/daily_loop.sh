@@ -13,9 +13,14 @@ while true; do
   date '+%F %T' > "$HEART"
   TODAY=$(date +%F)
   NOW=$(date +%H%M)
-  DONE=$(grep -c "^last_run=$TODAY" "$STATUS" 2>/dev/null || echo 0)
-  if [ "$NOW" -ge 0510 ] && [ "$DONE" = "0" ]; then
+  OKDAY=$(grep '^last_ok=' "$STATUS" 2>/dev/null | cut -d= -f2)
+  if [ "$NOW" -ge 0510 ] && [ "$OKDAY" != "$TODAY" ]; then
     bash "$SITE/_build/publish_cf.sh" >> "$LOG" 2>&1
+    RC=$?
+    if [ "$RC" != "0" ]; then
+      echo "=== $(date '+%F %T') publish failed rc=$RC, retry in 30min ===" >> "$LOG"
+      sleep 1800
+    fi
   fi
   sleep 300
 done

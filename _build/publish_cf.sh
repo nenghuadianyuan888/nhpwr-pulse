@@ -48,7 +48,13 @@ if [ "$RC" = "0" ]; then
 
   export CLOUDFLARE_API_TOKEN=$(python3 -c "import json;print(json.load(open('$CF_STATE'))['api_token'])")
   export CLOUDFLARE_ACCOUNT_ID=d0284d94dab8bb25b26cfccd47a91c6f
-  npx --yes wrangler@3 pages deploy "$STAGE" --project-name=nhpwr-pulse --branch=main --commit-dirty=true >> "$LOG" 2>&1 || RC=2
+  # 优先用全局已安装的 wrangler（避免每次联网拉包失败）；没有才退回 npx
+  WRANGLER=$(command -v wrangler || true)
+  if [ -n "$WRANGLER" ]; then
+    "$WRANGLER" pages deploy "$STAGE" --project-name=nhpwr-pulse --branch=main --commit-dirty=true >> "$LOG" 2>&1 || RC=2
+  else
+    npx --yes wrangler@3 pages deploy "$STAGE" --project-name=nhpwr-pulse --branch=main --commit-dirty=true >> "$LOG" 2>&1 || RC=2
+  fi
 
   OK=0
   for i in 1 2 3 4 5 6; do
@@ -64,5 +70,7 @@ if [ "$RC" = "0" ]; then
 fi
 
 echo "=== $(date '+%F %T') done (rc=$RC) ===" >> "$LOG"
-printf 'last_run=%s\nrc=%s\n' "$(date '+%F %T')" "$RC" > "$STATUS"
+PREV_OK=$(grep '^last_ok=' "$STATUS" 2>/dev/null | cut -d= -f2)
+[ "$RC" = "0" ] && PREV_OK=$(date +%F)
+printf 'last_run=%s\nrc=%s\nlast_ok=%s\n' "$(date '+%F %T')" "$RC" "$PREV_OK" > "$STATUS"
 exit $RC
