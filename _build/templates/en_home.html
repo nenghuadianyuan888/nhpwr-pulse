@@ -1,0 +1,93 @@
+{% extends "en_base.html" %}
+{% block content %}
+<section class="hero">
+  <div class="grid-lines"></div>
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">JINAN NENGHUA · PULSE POWER MANUFACTURER</div>
+      <h1>Pulse power supplies, <em>built for your process</em></h1>
+      <p class="hero-sub">1–600 kW, 6 V–100 kV. Unipolar, bipolar, nanosecond, programmable and explosion-proof versions,
+        with the waveform, cooling and interface specified around your load — not around a brochure number.</p>
+      <div class="hero-acts">
+        <a class="btn btn-pri" href="{{ base }}/en/products/">Browse {{ total }} product lines</a>
+        <a class="btn btn-ghost" href="{{ base }}/en/contact/">Send your process data</a>
+      </div>
+      <div class="hero-stats">
+        <div><b>1–600<span> kW</span></b><span>power range</span></div>
+        <div><b>100<span> kV</span></b><span>max output voltage</span></div>
+        <div><b>20<span> ns</span></b><span>min pulse width</span></div>
+        <div><b>24h</b><span>engineering reply</span></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="frame"><img src="{{ base }}/assets/img/hero-hall.webp" alt="Pulse power supply production line at Nenghua" width="1600" height="1200" fetchpriority="high"></div>
+      <div class="glass"><b>Standard delivery</b>
+        <ul><li>IGBT full bridge, 20 kHz class</li><li>4 h full-load burn-in</li><li>Measured waveform report</li><li>RS485 / analog interface</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="trust"><div class="wrap">
+  <div class="item"><span class="ico">◈</span><div><b>Parameters you can verify</b><span>Every value tied to a test condition</span></div></div>
+  <div class="item"><span class="ico">◈</span><div><b>Selected from the load</b><span>Current density × area × margin</span></div></div>
+  <div class="item"><span class="ico">◈</span><div><b>Factory burn-in</b><span>4 h at rated load, recorded</span></div></div>
+  <div class="item"><span class="ico">◈</span><div><b>Spares &amp; response</b><span>Common modules in stock</span></div></div>
+</div></section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><div class="eyebrow">PRODUCTS</div><h2>Product lines</h2>
+        <p>Grouped by voltage class, power, frequency, waveform, control, cooling and enclosure. Each page gives the parameter table,
+          the working principle, typical applications and selection notes.</p></div>
+      <a class="more" href="{{ base }}/en/products/">All products →</a>
+    </div>
+    <div class="grid-3">
+      {% for it in items %}
+      <a class="cat-card" href="{{ base }}{{ it.url }}">
+        <img src="{{ base }}/assets/img/p/{{ it.img }}.webp" alt="{{ it.name }}" loading="lazy" width="900" height="675">
+        <div class="cc-body"><h3>{{ it.name }}</h3><p>{{ it.desc }}</p><div class="cc-meta">{{ it.meta }}</div></div>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><div class="eyebrow">APPLICATIONS</div><h2>Process know-how</h2>
+        <p>Plating, anodizing, micro-arc oxidation, plasma, sputtering, coating, water treatment, precipitators, laser, hydrogen and battery formation.</p></div>
+      <a class="more" href="{{ base }}/en/applications/">All applications →</a>
+    </div>
+    <div class="grid-3">
+      {% for a in apps %}
+      <a class="feat" href="{{ base }}{{ a.url }}"><div class="n">{{ a.v }}</div><h3>{{ a.name }}</h3><p>{{ a.freq }}</p></a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><div class="eyebrow">WHY NENGHUA</div><h2>What you actually get</h2></div>
+      <a class="more" href="{{ base }}/en/about/">About the factory →</a>
+    </div>
+    <div class="grid-3">
+      <article class="news-card"><span class="nc-cat">Engineering</span><a class="nc-title" href="{{ base }}/en/guides/how-to-choose/">Sizing starts from the load</a><p class="nc-exc">Current density, active area and margin first; topology second. We ask for the bath or chamber data before quoting a power rating.</p></article>
+      <article class="news-card"><span class="nc-cat">Manufacturing</span><a class="nc-title" href="{{ base }}/en/about/">In-house power stage and transformers</a><p class="nc-exc">Inverter stacks, pulse transformers and control boards are designed and assembled here, so a non-standard voltage or edge is a redesign, not a refusal.</p></article>
+      <article class="news-card"><span class="nc-cat">Documentation</span><a class="nc-title" href="{{ base }}/en/guides/datasheet/">Numbers with conditions attached</a><p class="nc-exc">Ripple, accuracy and rise time are quoted with the load and ambient they were measured at, plus the factory waveform record.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="cta-strip"><div class="wrap">
+  <div><h2>Send the process data, get a configuration in one working day</h2>
+    <p>Load type, rated and peak current, duty cycle, bath or chamber conditions, ambient temperature, destination port.</p></div>
+  <div class="acts">
+    <a class="btn btn-pri" href="{{ base }}/en/contact/">Request a quote</a>
+    <a class="btn btn-ghost" href="mailto:{{ eco.email }}">{{ eco.email }}</a>
+  </div>
+</div></section>
+{% endblock %}

@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="banner{% if b_img %} b-img-r{% endif %}">
+  <div class="pattern"></div>
+  <div class="wrap bp">
+    <div>
+      <div class="crumb">{% for c in crumb %}{% if c.url %}<a href="{{ base }}{{ c.url }}">{{ c.name }}</a>{% else %}<span>{{ c.name }}</span>{% endif %}{% if not loop.last %}<span>/</span>{% endif %}{% endfor %}</div>
+      <h1>{{ h1 }}</h1>
+      <p class="b-sub">{{ b_sub }}</p>
+      {% if b_meta %}<div class="b-meta">{% for m in b_meta %}<span>{{ m }}</span>{% endfor %}</div>{% endif %}
+    </div>
+    {% if b_img %}<div class="b-img"><img src="{{ base }}/assets/img/b/{{ b_img }}.webp" alt="{{ h1 }}" width="900" height="675"></div>{% endif %}
+  </div>
+</section>
+
+<div class="layout">
+  <main>
+    <div class="prose">
+      {% if keybox %}
+      <div class="keybox">
+        <div class="kb-h">AI 摘要 / KEY FACTS</div>
+        <p>{{ keybox.text }}</p>
+        <ul>{% for f in keybox.facts %}<li>{{ f }}</li>{% endfor %}</ul>
+      </div>
+      {% endif %}
+      {% for sec in sections %}
+      <h2>{{ sec.0 }}</h2>
+      {% for b in sec.1 %}
+        {% if b.0 == 'p' %}<p>{{ b.1 }}</p>
+        {% elif b.0 == 'p-lead' %}<p class="lead">{{ b.1 }}</p>
+        {% elif b.0 == 'ul' %}<ul>{% for x in b.1 %}<li>{{ x }}</li>{% endfor %}</ul>
+        {% elif b.0 == 'ol' %}<ol>{% for x in b.1 %}<li>{{ x }}</li>{% endfor %}</ol>
+        {% elif b.0 == 'table' %}<div class="table-wrap"><table class="spec-table">{% for r in b.1 %}<tr><th>{{ r.0 }}</th><td>{{ r.1 }}</td></tr>{% endfor %}</table></div>
+        {% elif b.0 == 'table2' %}<div class="table-wrap"><table class="grid-table"><thead><tr>{% for h in b.1.0 %}<th>{{ h }}</th>{% endfor %}</tr></thead><tbody>{% for r in b.1[1:] %}<tr>{% for c in r %}<td>{{ c }}</td>{% endfor %}</tr>{% endfor %}</tbody></table></div>
+        {% elif b.0 == 'faq' %}<div class="faq">{% for q,a in b.1 %}<details><summary>{{ q }}</summary><div class="ans">{{ a }}</div></details>{% endfor %}</div>
+        {% elif b.0 == 'html' %}{{ b.1|safe }}
+        {% endif %}
+      {% endfor %}
+      {% endfor %}
+
+      {% if kw_list %}
+      <h2>{{ kw_title }}</h2>
+      <div class="kw-tags">{% for k in kw_list %}<a href="{{ base }}{{ k.url }}">{{ k.kw }}</a>{% endfor %}</div>
+      {% endif %}
+
+      {% if related_cards %}
+      <h2>相关产品</h2>
+      <div class="grid-3" style="margin-top:16px">
+        {% for r in related_cards %}
+        <article class="prod-card">
+          <a class="pc-media" href="{{ base }}{{ r.url }}"><img src="{{ base }}/assets/img/p/{{ r.img }}.webp" alt="{{ r.name }}" loading="lazy" width="900" height="675"><span class="pc-tag">{{ r.tag }}</span></a>
+          <div class="pc-body"><a class="pc-title" href="{{ base }}{{ r.url }}">{{ r.name }}</a>
+            <div class="pc-foot"><span>{{ r.note }}</span><a class="go" href="{{ base }}{{ r.url }}">查看 →</a></div></div>
+        </article>
+        {% endfor %}
+      </div>
+      {% endif %}
+
+      {% if related_news %}
+      <h2>相关技术资料</h2>
+      <ul>{% for n in related_news %}<li><a href="{{ base }}{{ n.url }}">{{ n.title }}</a></li>{% endfor %}</ul>
+      {% endif %}
+    </div>
+  </main>
+  <aside class="aside">
+    <div class="aside-card">
+      <div class="ac-h"><span>{% if aside_tag %}{{ aside_tag }}{% else %}选型与报价{% endif %}</span></div>
+      <div class="ac-b">
+        <p>{% if aside_note %}{{ aside_note }}{% else %}提供负载类型、额定电压电流与工艺节拍，30 分钟内给出选型与报价区间。{% endif %}</p>
+        <div class="aside-tel">{{ co.tel }}</div>
+        <p>{{ co.mobile }}（微信同号）<br>WhatsApp {{ co.whatsapp }}<br>{{ co.email }}</p>
+        <a class="btn btn-pri" href="{{ base }}/contact/">获取选型方案</a>
+      </div>
+    </div>
+    {% if side_params %}
+    <div class="aside-card">
+      <div class="ac-h"><span>参数速览</span></div>
+      <div class="ac-b"><table class="spec-table">{% for k,v in side_params %}<tr><th>{{ k }}</th><td>{{ v }}</td></tr>{% endfor %}</table></div>
+    </div>
+    {% endif %}
+    {% if side_list %}
+    <div class="aside-card">
+      <div class="ac-h"><span>{{ side_list.title }}</span></div>
+      <div class="ac-b aside-list">{% for x in side_list['items'] %}<a href="{{ base }}{{ x.url }}"><span>{{ x.name }}</span><span>{{ x.count }}</span></a>{% endfor %}</div>
+    </div>
+    {% endif %}
+  </aside>
+</div>
+{% endblock %}

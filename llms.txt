@@ -1,0 +1,140 @@
+# 济南能华机电设备有限公司 · 脉冲电源
+
+> 脉冲电源研发制造企业站。覆盖高压、大功率、纳秒、双极性、可编程、防爆等 50 个产品栏目，49 个工艺应用方案，20 篇技术问答。
+
+联系方式：0531-68684888 / 18766446695 / 18766446695@163.com
+
+## 产品栏目
+- [高压脉冲电源](https://pulse.nhpwr.com/products/gaoya/)：按电压与功率
+- [大功率脉冲电源](https://pulse.nhpwr.com/products/dadonglv/)：按电压与功率
+- [中功率脉冲电源](https://pulse.nhpwr.com/products/zhonggonglv/)：按电压与功率
+- [小功率脉冲电源](https://pulse.nhpwr.com/products/xiaogonglv/)：按电压与功率
+- [高频脉冲电源](https://pulse.nhpwr.com/products/gaopin/)：按频率与脉宽
+- [中频脉冲电源](https://pulse.nhpwr.com/products/zhongpin/)：按频率与脉宽
+- [低频脉冲电源](https://pulse.nhpwr.com/products/dipin/)：按频率与脉宽
+- [纳秒脉冲电源](https://pulse.nhpwr.com/products/namiao/)：按频率与脉宽
+- [微秒脉冲电源](https://pulse.nhpwr.com/products/weimiao/)：按频率与脉宽
+- [毫秒脉冲电源](https://pulse.nhpwr.com/products/haomiao/)：按频率与脉宽
+- [皮秒脉冲电源](https://pulse.nhpwr.com/products/pimiao/)：按频率与脉宽
+- [方波脉冲电源](https://pulse.nhpwr.com/products/fangbo/)：按波形与极性
+- [矩形波脉冲电源](https://pulse.nhpwr.com/products/juxingbo/)：按波形与极性
+- [梯形波脉冲电源](https://pulse.nhpwr.com/products/tixingbo/)：按波形与极性
+- [单极性脉冲电源](https://pulse.nhpwr.com/products/danjixing/)：按波形与极性
+- [双极性脉冲电源](https://pulse.nhpwr.com/products/shuangjixing/)：按波形与极性
+- [正负双极性脉冲电源](https://pulse.nhpwr.com/products/zhengfu/)：按波形与极性
+- [可编程脉冲电源](https://pulse.nhpwr.com/products/kebiancheng/)：按控制方式
+- [程控脉冲电源](https://pulse.nhpwr.com/products/chengkong/)：按控制方式
+- [数控脉冲电源](https://pulse.nhpwr.com/products/shukong/)：按控制方式
+- [智能脉冲电源](https://pulse.nhpwr.com/products/zhineng/)：按控制方式
+- [数字化脉冲电源](https://pulse.nhpwr.com/products/shuzihua/)：按控制方式
+- [模块化脉冲电源](https://pulse.nhpwr.com/products/mokuaihua/)：按结构与冷却
+- [恒流脉冲电源](https://pulse.nhpwr.com/products/hengliliu/)：按控制方式
+- [恒压脉冲电源](https://pulse.nhpwr.com/products/hengya/)：按控制方式
+- [高精度脉冲电源](https://pulse.nhpwr.com/products/gaojingdu/)：按等级与精度
+- [低纹波脉冲电源](https://pulse.nhpwr.com/products/diwenbo/)：按等级与精度
+- [高稳定脉冲电源](https://pulse.nhpwr.com/products/gaowending/)：按等级与精度
+- [大电流脉冲电源](https://pulse.nhpwr.com/products/dadianliu/)：按电压与功率
+- [水冷脉冲电源](https://pulse.nhpwr.com/products/shuileng/)：按结构与冷却
+- [风冷脉冲电源](https://pulse.nhpwr.com/products/fengleng/)：按结构与冷却
+- [油浸脉冲电源](https://pulse.nhpwr.com/products/youjin/)：按结构与冷却
+- [便携式脉冲电源](https://pulse.nhpwr.com/products/bianxieshi/)：按结构与冷却
+- [机架式脉冲电源](https://pulse.nhpwr.com/products/jiajishi/)：按结构与冷却
+- [防爆脉冲电源](https://pulse.nhpwr.com/products/fangbao/)：按结构与冷却
+- [工业级脉冲电源](https://pulse.nhpwr.com/products/gongyeji/)：按等级与精度
+- [科研级脉冲电源](https://pulse.nhpwr.com/products/keyanji/)：按等级与精度
+- [窄脉冲电源](https://pulse.nhpwr.com/products/zhaipulse/)：整机与柜体
+- [短脉冲电源](https://pulse.nhpwr.com/products/duanpulse/)：整机与柜体
+- [长脉冲电源](https://pulse.nhpwr.com/products/changpulse/)：整机与柜体
+- [脉冲电源柜](https://pulse.nhpwr.com/products/guiti/)：整机与柜体
+- [脉冲电源](https://pulse.nhpwr.com/products/pulse/)：整机与柜体
+- [脉冲电源装置](https://pulse.nhpwr.com/products/zhuangzhi/)：整机与柜体
+- [脉冲电源模块](https://pulse.nhpwr.com/products/mokuai/)：整机与柜体
+- [脉冲电源机箱](https://pulse.nhpwr.com/products/jixiang/)：整机与柜体
+- [脉冲电源一体机](https://pulse.nhpwr.com/products/yitiji/)：整机与柜体
+- [脉冲电源控制柜](https://pulse.nhpwr.com/products/kongzhi-gui/)：整机与柜体
+- [脉冲电源整流柜](https://pulse.nhpwr.com/products/zhengliu-gui/)：整机与柜体
+- [脉冲电源测试台](https://pulse.nhpwr.com/products/ceshitai/)：整机与柜体
+- [脉冲电源老化台](https://pulse.nhpwr.com/products/laohuat/)：整机与柜体
+
+## 应用方案
+- [电镀脉冲电源](https://pulse.nhpwr.com/solutions/electroplating/)：6–24 V
+- [硬质阳极氧化脉冲电源](https://pulse.nhpwr.com/solutions/hard-anodizing/)：40–100 V
+- [微弧氧化脉冲电源](https://pulse.nhpwr.com/solutions/micro-arc-oxidation/)：正向 400–600 V，反向 0.6–0.9 倍
+- [电解抛光脉冲电源](https://pulse.nhpwr.com/solutions/electropolishing/)：6–15 V
+- [电化学加工脉冲电源](https://pulse.nhpwr.com/solutions/ecm/)：10–30 V
+- [电火花加工脉冲电源](https://pulse.nhpwr.com/solutions/edm/)：60–300 V（空载）
+- [等离子体脉冲电源](https://pulse.nhpwr.com/solutions/plasma/)：1–30 kV
+- [等离子清洗脉冲电源](https://pulse.nhpwr.com/solutions/plasma-cleaning/)：0.5–5 kV
+- [等离子刻蚀脉冲电源](https://pulse.nhpwr.com/solutions/plasma-etching/)：0.3–3 kV
+- [等离子喷涂脉冲电源](https://pulse.nhpwr.com/solutions/plasma-spray/)：60–120 V
+- [磁控溅射脉冲电源](https://pulse.nhpwr.com/solutions/magnetron-sputtering/)：300–800 V
+- [离子镀脉冲电源](https://pulse.nhpwr.com/solutions/ion-plating/)：20–1000 V（偏压）
+- [真空镀膜脉冲电源](https://pulse.nhpwr.com/solutions/vacuum-coating/)：50–1000 V
+- [PVD镀膜脉冲电源](https://pulse.nhpwr.com/solutions/pvd-coating/)：30–800 V
+- [激光泵浦脉冲电源](https://pulse.nhpwr.com/solutions/laser-pumping/)：300–2000 V
+- [激光打标脉冲电源](https://pulse.nhpwr.com/solutions/laser-marking/)：24–48 V（驱动级）
+- [激光清洗脉冲电源](https://pulse.nhpwr.com/solutions/laser-cleaning/)：24–48 V
+- [激光焊接脉冲电源](https://pulse.nhpwr.com/solutions/laser-welding/)：24–48 V
+- [静电除尘脉冲电源](https://pulse.nhpwr.com/solutions/esp/)：40–100 kV（峰值可达 120 kV）
+- [电除尘脉冲电源](https://pulse.nhpwr.com/solutions/electrostatic-precipitator/)：40–100 kV
+- [静电喷涂脉冲电源](https://pulse.nhpwr.com/solutions/electrostatic-spray/)：60–100 kV
+- [静电纺丝脉冲电源](https://pulse.nhpwr.com/solutions/electrospinning/)：10–40 kV
+- [静电分选脉冲电源](https://pulse.nhpwr.com/solutions/electrostatic-separation/)：20–60 kV
+- [工业废水处理脉冲电源](https://pulse.nhpwr.com/solutions/wastewater/)：5–48 V
+- [电絮凝脉冲电源](https://pulse.nhpwr.com/solutions/electrocoagulation/)：5–36 V
+- [污泥处理脉冲电源](https://pulse.nhpwr.com/solutions/sludge/)：10–60 V
+- [脱硫脱硝脉冲电源](https://pulse.nhpwr.com/solutions/desox/)：50–150 kV
+- [臭氧发生脉冲电源](https://pulse.nhpwr.com/solutions/ozone/)：5–20 kV
+- [电解水制氢脉冲电源](https://pulse.nhpwr.com/solutions/hydrogen/)：1.6–2.4 V/槽（堆叠后数十至数百伏）
+- [电解制氯脉冲电源](https://pulse.nhpwr.com/solutions/chlorine/)：3–12 V
+- [电池化成脉冲电源](https://pulse.nhpwr.com/solutions/battery-formation/)：3–5 V/单体（模组按串数）
+- [锂电池测试脉冲电源](https://pulse.nhpwr.com/solutions/battery-test/)：0–5 V/0–60 V
+- [超级电容充电脉冲电源](https://pulse.nhpwr.com/solutions/supercapacitor/)：2.7–160 V
+- [脉冲充磁脉冲电源](https://pulse.nhpwr.com/solutions/magnetizing/)：500–3000 V（储能）
+- [电磁成形脉冲电源](https://pulse.nhpwr.com/solutions/electromagnetic-forming/)：5–30 kV
+- [电磁发射脉冲电源](https://pulse.nhpwr.com/solutions/electromagnetic-launch/)：1–20 kV
+- [材料表面改性脉冲电源](https://pulse.nhpwr.com/solutions/surface-modification/)：0.5–50 kV
+- [金属表面强化脉冲电源](https://pulse.nhpwr.com/solutions/surface-hardening/)：100–1000 V
+- [脉冲磁场脉冲电源](https://pulse.nhpwr.com/solutions/pulsed-magnetic-field/)：500–5000 V
+- [加速器脉冲电源](https://pulse.nhpwr.com/solutions/accelerator/)：100 V–100 kV
+- [电子束脉冲电源](https://pulse.nhpwr.com/solutions/electron-beam/)：30–150 kV
+- [离子注入脉冲电源](https://pulse.nhpwr.com/solutions/ion-implantation/)：20–200 kV
+- [半导体脉冲电源](https://pulse.nhpwr.com/solutions/semiconductor/)：0.3–60 kV
+- [光伏电池脉冲电源](https://pulse.nhpwr.com/solutions/photovoltaic/)：0.5–30 kV
+- [OLED蒸镀脉冲电源](https://pulse.nhpwr.com/solutions/oled-evaporation/)：0–500 V
+- [医疗器械脉冲电源](https://pulse.nhpwr.com/solutions/medical/)：0.5–30 kV
+- [空气净化脉冲电源](https://pulse.nhpwr.com/solutions/air-purification/)：5–30 kV
+- [油烟净化脉冲电源](https://pulse.nhpwr.com/solutions/fume-purification/)：8–30 kV
+- [静电植绒脉冲电源](https://pulse.nhpwr.com/solutions/flocking/)：30–80 kV
+
+## 技术问答（节选）
+- [脉冲电源多少钱一台](https://pulse.nhpwr.com/news/qa/qa-0001/)
+- [脉冲电源价格多少钱](https://pulse.nhpwr.com/news/qa/qa-0002/)
+- [脉冲电源一般多少钱](https://pulse.nhpwr.com/news/qa/qa-0003/)
+- [脉冲电源哪个牌子好](https://pulse.nhpwr.com/news/qa/qa-0004/)
+- [脉冲电源怎么选型](https://pulse.nhpwr.com/news/qa/qa-0005/)
+- [脉冲电源如何选型](https://pulse.nhpwr.com/news/qa/qa-0006/)
+- [脉冲电源和直流电源的区别](https://pulse.nhpwr.com/news/qa/qa-0007/)
+- [脉冲电源与直流电源区别](https://pulse.nhpwr.com/news/qa/qa-0008/)
+- [脉冲电源和开关电源的区别](https://pulse.nhpwr.com/news/qa/qa-0009/)
+- [脉冲电源有什么作用](https://pulse.nhpwr.com/news/qa/qa-0010/)
+- [脉冲电源适用于哪些场景](https://pulse.nhpwr.com/news/qa/qa-0011/)
+- [脉冲电源有哪些类型](https://pulse.nhpwr.com/news/qa/qa-0012/)
+- [脉冲电源脉冲宽度怎么调](https://pulse.nhpwr.com/news/qa/qa-0013/)
+- [脉冲电源频率如何设置](https://pulse.nhpwr.com/news/qa/qa-0014/)
+- [脉冲电源输出波形怎么看](https://pulse.nhpwr.com/news/qa/qa-0015/)
+- [脉冲电源上升时间](https://pulse.nhpwr.com/news/qa/qa-0016/)
+- [脉冲电源过冲怎么解决](https://pulse.nhpwr.com/news/qa/qa-0017/)
+- [脉冲电源纹波大怎么办](https://pulse.nhpwr.com/news/qa/qa-0018/)
+- [脉冲电源效率一般多少](https://pulse.nhpwr.com/news/qa/qa-0019/)
+- [脉冲电源散热方式](https://pulse.nhpwr.com/news/qa/qa-0020/)
+
+## 站点结构
+- 产品中心 https://pulse.nhpwr.com/products/
+- 应用方案 https://pulse.nhpwr.com/solutions/
+- 应用案例 https://pulse.nhpwr.com/cases/
+- 新闻中心 https://pulse.nhpwr.com/news/
+- 公司介绍 https://pulse.nhpwr.com/about/
+- 联系我们 https://pulse.nhpwr.com/contact/
+- 地区服务 https://pulse.nhpwr.com/region/
+- Sitemap https://pulse.nhpwr.com/sitemap.xml

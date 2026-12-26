@@ -1,0 +1,83 @@
+{% extends "en_base.html" %}
+{% block content %}
+<section class="banner{% if b_img %} b-img-r{% endif %}">
+  <div class="pattern"></div>
+  <div class="wrap bp">
+    <div>
+      <div class="crumb">{% for c in crumb %}{% if c.url %}<a href="{{ base }}{{ c.url }}">{{ c.name }}</a>{% else %}<span>{{ c.name }}</span>{% endif %}{% if not loop.last %}<span>/</span>{% endif %}{% endfor %}</div>
+      <h1>{{ h1 }}</h1>
+      <p class="b-sub">{{ b_sub }}</p>
+      {% if b_meta %}<div class="b-meta">{% for m in b_meta %}<span>{{ m }}</span>{% endfor %}</div>{% endif %}
+    </div>
+    {% if b_img %}<div class="b-img"><img src="{{ base }}/assets/img/b/{{ b_img }}.webp" alt="{{ h1 }}" width="900" height="675"></div>{% endif %}
+  </div>
+</section>
+<div class="layout">
+  <main>
+    <div class="prose">
+      {% if keybox %}
+      <div class="keybox">
+        <div class="kb-h">KEY FACTS</div>
+        <p>{{ keybox.text }}</p>
+        <ul>{% for f in keybox.facts %}<li>{{ f }}</li>{% endfor %}</ul>
+      </div>
+      {% endif %}
+      {% for sec in sections %}
+      <h2>{{ sec.0 }}</h2>
+      {% for b in sec.1 %}
+        {% if b.0 == 'p' %}<p>{{ b.1 }}</p>
+        {% elif b.0 == 'ul' %}<ul>{% for x in b.1 %}<li>{{ x }}</li>{% endfor %}</ul>
+        {% elif b.0 == 'ol' %}<ol>{% for x in b.1 %}<li>{{ x }}</li>{% endfor %}</ol>
+        {% elif b.0 == 'table' %}<div class="table-wrap"><table class="spec-table">{% for r in b.1 %}<tr><th>{{ r.0 }}</th><td>{{ r.1 }}</td></tr>{% endfor %}</table></div>
+        {% elif b.0 == 'table2' %}<div class="table-wrap"><table class="grid-table"><thead><tr>{% for h in b.1.0 %}<th>{{ h }}</th>{% endfor %}</tr></thead><tbody>{% for r in b.1[1:] %}<tr>{% for c in r %}<td>{{ c }}</td>{% endfor %}</tr>{% endfor %}</tbody></table></div>
+        {% elif b.0 == 'faq' %}<div class="faq">{% for q,a in b.1 %}<details><summary>{{ q }}</summary><div class="ans">{{ a }}</div></details>{% endfor %}</div>
+        {% endif %}
+      {% endfor %}
+      {% endfor %}
+      {% if faqs %}
+      <h2>FAQ</h2>
+      <div class="faq">{% for q,a in faqs %}<details><summary>{{ q }}</summary><div class="ans">{{ a }}</div></details>{% endfor %}</div>
+      {% endif %}
+      {% if kw_list %}
+      <h2>{{ kw_title }}</h2>
+      <div class="kw-tags">{% for k in kw_list %}<span class="kw-tag">{{ k }}</span>{% endfor %}</div>
+      {% endif %}
+      {% if related %}
+      <h2>Related products</h2>
+      <div class="grid-3" style="margin-top:16px">
+        {% for r in related %}
+        <article class="prod-card">
+          <a class="pc-media" href="{{ base }}{{ r.url }}"><img src="{{ base }}/assets/img/p/{{ r.img }}.webp" alt="{{ r.name }}" loading="lazy" width="900" height="675"><span class="pc-tag">{{ r.tag }}</span></a>
+          <div class="pc-body"><a class="pc-title" href="{{ base }}{{ r.url }}">{{ r.name }}</a>
+            <div class="pc-foot"><span>{{ r.note }}</span><a class="go" href="{{ base }}{{ r.url }}">View →</a></div></div>
+        </article>
+        {% endfor %}
+      </div>
+      {% endif %}
+    </div>
+  </main>
+  <aside class="aside">
+    <div class="aside-card">
+      <div class="ac-h"><span>Get a quotation</span></div>
+      <div class="ac-b">
+        <p>Send load type, rated voltage and current, duty cycle and site conditions. We reply within one working day.</p>
+        <div class="aside-tel">{{ eco.tel }}</div>
+        <p>{{ eco.mobile }} (WhatsApp)<br>{{ eco.email }}</p>
+        <a class="btn btn-pri" href="{{ base }}/en/contact/">Request a quote</a>
+      </div>
+    </div>
+    {% if side_params %}
+    <div class="aside-card">
+      <div class="ac-h"><span>At a glance</span></div>
+      <div class="ac-b"><table class="spec-table">{% for k,v in side_params %}<tr><th>{{ k }}</th><td>{{ v }}</td></tr>{% endfor %}</table></div>
+    </div>
+    {% endif %}
+    {% if side_list %}
+    <div class="aside-card">
+      <div class="ac-h"><span>{{ side_list.title }}</span></div>
+      <div class="ac-b aside-list">{% for x in side_list['items'] %}<a href="{{ base }}{{ x.url }}"><span>{{ x.name }}</span></a>{% endfor %}</div>
+    </div>
+    {% endif %}
+  </aside>
+</div>
+{% endblock %}

@@ -1,0 +1,41 @@
+name: daily-publish
+
+on:
+  schedule:
+    - cron: '10 21 * * *'   # 05:10 北京时间
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install deps
+        run: pip install jinja2
+      - name: Build site (adds 10 new articles per day)
+        run: python3 _build/build.py
+      - name: Commit and push
+        id: commit
+        run: |
+          git config user.name "nenghua-bot"
+          git config user.email "18766446695@163.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "no changes"
+            echo "changed=0" >> $GITHUB_OUTPUT
+          else
+            git commit -m "daily: publish new articles $(date -u +%Y-%m-%d)"
+            git push
+            echo "changed=1" >> $GITHUB_OUTPUT
+          fi
+      - name: Push new URLs to IndexNow
+        if: steps.commit.outputs.changed == '1'
+        run: python3 _build/indexnow.py

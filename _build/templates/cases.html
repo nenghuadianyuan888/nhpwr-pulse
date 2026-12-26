@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="banner b-img-r">
+  <div class="pattern"></div>
+  <div class="wrap bp">
+    <div>
+      <div class="crumb"><a href="{{ base }}/">首页</a><span>/</span><span>应用案例</span></div>
+      <h1>{{ h1 }}</h1>
+      <p class="b-sub">{{ b_sub }}</p>
+      <div class="b-meta">{% for m in b_meta %}<span>{{ m }}</span>{% endfor %}</div>
+    </div>
+    <div class="b-img"><img src="{{ base }}/assets/img/b/{{ b_img }}.webp" alt="应用案例" width="900" height="675"></div>
+  </div>
+</section>
+<div class="layout">
+  <main>
+    <div class="grid-3">
+      {% for c in cases %}
+      <article class="news-card">
+        <span class="nc-cat">{{ c.ind }}</span>
+        <a class="nc-title" href="{{ base }}/cases/{{ c.slug }}/">{{ c.title }}</a>
+        <p class="nc-exc">{{ c.bg[:96] }}…</p>
+        <div class="nc-meta"><span>{{ c.power }}</span><span>{{ c.pol }}</span></div>
+      </article>
+      {% endfor %}
+    </div>
+  </main>
+  <aside class="aside">
+    <div class="aside-card">
+      <div class="ac-h"><span>同类工况配置</span></div>
+      <div class="ac-b"><p>提供工艺与负载参数，可对照案例给出配置与报价区间。</p>
+        <div class="aside-tel">{{ co.tel }}</div><p>{{ co.mobile }}（微信同号）</p>
+        <a class="btn btn-pri" href="{{ base }}/contact/">咨询同类配置</a></div>
+    </div>
+    <div class="aside-card">
+      <div class="ac-h"><span>应用方案</span></div>
+      <div class="ac-b aside-list">{% for s in nav_scenes[:8] %}<a href="{{ base }}{{ s.url }}"><span>{{ s.name }}</span></a>{% endfor %}</div>
+    </div>
+  </aside>
+</div>
+{% endblock %}

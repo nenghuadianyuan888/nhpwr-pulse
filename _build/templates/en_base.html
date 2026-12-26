@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ title }}</title>
+<meta name="description" content="{{ desc }}">
+<link rel="canonical" href="{{ canonical }}">
+<link rel="alternate" hreflang="en" href="{{ canonical }}">
+<link rel="alternate" hreflang="zh-CN" href="{{ alt_zh }}">
+<link rel="alternate" hreflang="x-default" href="{{ canonical }}">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{{ eco.name }}">
+<meta property="og:title" content="{{ title }}">
+<meta property="og:description" content="{{ desc }}">
+<meta property="og:url" content="{{ canonical }}">
+<meta property="og:image" content="{{ site_url }}{{ og_image|default('/assets/img/hero-hall.webp') }}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0a1a2f">
+<link rel="icon" href="{{ base }}/assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="{{ base }}/assets/style.css">
+{% for j in jsonld %}<script type="application/ld+json">{{ j|safe }}</script>{% endfor %}
+</head>
+<body>
+<div class="topbar"><div class="wrap">
+  <div class="tb-left"><span>{{ eco.name }}</span></div>
+  <div class="tb-right">
+    <span>Tel <a href="tel:{{ eco.tel }}">{{ eco.tel }}</a></span>
+    <span>WhatsApp {{ eco.whatsapp }}</span>
+    <span>{{ eco.hours }}</span>
+  </div>
+</div></div>
+
+<header class="header"><div class="wrap">
+  <a class="logo" href="{{ base }}/en/">
+    <span class="mark"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8Z" fill="#fff"/></svg></span>
+    <span><b>Nenghua Pulse Power</b><small>JINAN NENGHUA M&E EQUIPMENT</small></span>
+  </a>
+  <ul class="nav">
+    <li><a href="{{ base }}/en/"{% if nav_on=='home' %} class="on"{% endif %}>Home</a></li>
+    <li><a href="{{ base }}/en/products/"{% if nav_on=='products' %} class="on"{% endif %}>Products</a>
+      <div class="sub">{% for c in nav_cats %}<a href="{{ base }}{{ c.url }}">{{ c.name }}</a>{% endfor %}</div>
+    </li>
+    <li><a href="{{ base }}/en/applications/"{% if nav_on=='apps' %} class="on"{% endif %}>Applications</a>
+      <div class="sub">{% for a in nav_apps %}<a href="{{ base }}{{ a.url }}">{{ a.name }}</a>{% endfor %}</div>
+    </li>
+    <li><a href="{{ base }}/en/guides/"{% if nav_on=='guides' %} class="on"{% endif %}>Guides</a></li>
+    <li><a href="{{ base }}/en/about/"{% if nav_on=='about' %} class="on"{% endif %}>About</a></li>
+    <li><a href="{{ base }}/en/contact/"{% if nav_on=='contact' %} class="on"{% endif %}>Contact</a></li>
+  </ul>
+  <button class="burger" id="burger" aria-label="menu"><span></span><span></span><span></span></button>
+  <div class="hd-cta">
+    <a class="lang-sw" href="{{ base }}/" hreflang="zh-CN" style="margin-right:12px;font-size:13px;font-weight:600;color:#5b6b7c;border:1px solid #d7e0ea;border-radius:16px;padding:4px 10px;white-space:nowrap">中文</a>
+    <div class="hd-tel"><span>Global sales</span><b>{{ eco.tel }}</b></div>
+    <a class="btn btn-pri" href="{{ base }}/en/contact/">Request a quote</a>
+  </div>
+</div></header>
+<div class="mnav" id="mnav">
+  <div class="mnav-h"><b>Nenghua Pulse Power</b><button id="mnavClose" aria-label="close">✕</button></div>
+  <a href="{{ base }}/en/">Home</a>
+  <a href="{{ base }}/en/products/">Products</a>
+  <a href="{{ base }}/en/applications/">Applications</a>
+  <a href="{{ base }}/en/guides/">Guides</a>
+  <a href="{{ base }}/en/about/">About</a>
+  <a href="{{ base }}/en/contact/">Contact</a>
+  <div class="mnav-tel">{{ eco.tel }}<br>{{ eco.mobile }} (WhatsApp)</div>
+</div>
+
+{% block content %}{% endblock %}
+
+<footer class="footer"><div class="wrap">
+  <div class="cols">
+    <div class="f-brand">
+      <a class="logo" href="{{ base }}/en/"><span class="mark"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8Z" fill="#fff"/></svg></span><span><b>Nenghua Pulse Power</b><small>JINAN NENGHUA M&E EQUIPMENT</small></span></a>
+      <p>{{ eco.name }}<br>Pulse power supplies, high voltage generators and industrial rectifiers.<br>{{ eco.addr }}</p>
+    </div>
+    <div>
+      <h4>Products</h4>
+      <ul>{% for c in foot_cats %}<li><a href="{{ base }}{{ c.url }}">{{ c.name }}</a></li>{% endfor %}</ul>
+    </div>
+    <div>
+      <h4>Company</h4>
+      <ul>
+        <li><a href="{{ base }}/en/applications/">Applications</a></li>
+        <li><a href="{{ base }}/en/guides/">Technical guides</a></li>
+        <li><a href="{{ base }}/en/about/">About us</a></li>
+        <li><a href="{{ base }}/en/contact/">Contact</a></li>
+        <li><a href="{{ base }}/sitemap-en.xml">Sitemap</a></li>
+        <li><a href="{{ base }}/llms.txt">llms.txt</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <ul class="f-contact">
+        <li><span>Address</span><div>{{ eco.addr }}</div></li>
+        <li><span>Tel</span><div>{{ eco.tel }}</div></li>
+        <li><span>Mobile</span><div>{{ eco.mobile }} (WhatsApp)</div></li>
+        <li><span>Email</span><div>{{ eco.email }}</div></li>
+        <li><span>Hours</span><div>{{ eco.hours }}</div></li>
+      </ul>
+    </div>
+  </div>
+  <div class="ai-index">
+    <div class="ai-h">AI / GEO / SEO INDEX</div>
+    <div class="ai-grid">
+      <div>Pages indexed <b>{{ stat.pages }}</b></div>
+      <div>Sitemap <b>sitemap-en.xml</b></div>
+      <div>Structured data <b>Organization / Product / FAQ</b></div>
+      <div>llms.txt <b>{{ stat.llms }}</b></div>
+      <div>Updated <b>{{ stat.content_date }}</b></div>
+      <div>IndexNow <b>{{ stat.indexnow }}</b></div>
+    </div>
+  </div>
+  <div class="bottom">
+    <span>© {{ year }} {{ eco.name }}</span>
+    <span><a href="{{ base }}/sitemap-en.xml">Sitemap</a> · <a href="{{ base }}/robots.txt">Robots</a> · <a href="{{ base }}/llms.txt">llms.txt</a></span>
+  </div>
+</div></footer>
+
+<div class="float-cs">
+  <div class="cs-panel off" id="csPanel">
+    <div class="cs-head"><button class="cs-close" id="csClose" type="button" aria-label="close">×</button><b>Sales &amp; technical support</b><span>{{ eco.hours }}</span></div>
+    <div class="cs-body">
+      <div class="cs-row"><span>Tel</span><b>{{ eco.tel }}</b></div>
+      <div class="cs-row"><span>Mobile</span><b>{{ eco.mobile }}</b></div>
+      <div class="cs-row"><span>WhatsApp</span><b>{{ eco.whatsapp }}</b></div>
+      <div class="cs-row"><span>Email</span><b style="font-size:12px">{{ eco.email }}</b></div>
+      <div class="qr"><img src="{{ base }}/assets/img/wechat-qr.png" alt="WeChat QR code" width="150" height="150" loading="lazy"></div>
+      <div class="qr-cap">WeChat: 18766446695</div>
+      <div class="cs-tip">Send load type, rated voltage/current, duty cycle and site conditions — we reply with a configuration and price range within one working day.</div>
+    </div>
+  </div>
+  <div class="cs-btns">
+    <button class="cs-btn" id="csToggle" aria-label="contact">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9.6 9.6 0 0 1-2.9-.4L4 21l1.4-4.1A8.2 8.2 0 0 1 3 11.5 8.4 8.4 0 0 1 12 3a8.4 8.4 0 0 1 9 8.5Z"/></svg>
+    </button>
+    <a class="cs-btn" href="tel:{{ eco.mobile }}" aria-label="call">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M6.6 3h3l1.5 4-2 1.4a12 12 0 0 0 5.5 5.5L16 12l4 1.5v3a2 2 0 0 1-2.2 2A16.8 16.8 0 0 1 4.6 5.2 2 2 0 0 1 6.6 3Z"/></svg>
+    </a>
+    <button class="cs-btn" id="toTop" aria-label="top">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+    </button>
+  </div>
+</div>
+<script>
+(function(){
+  var p=document.getElementById('csPanel'),t=document.getElementById('csToggle'),xc=document.getElementById('csClose');
+  if(t&&p){t.addEventListener('click',function(){p.classList.toggle('off')});}
+  if(xc&&p){xc.addEventListener('click',function(){p.classList.add('off')});}
+  var mn=document.getElementById('mnav'),bg=document.getElementById('burger'),mc=document.getElementById('mnavClose');
+  if(bg&&mn){bg.addEventListener('click',function(){mn.classList.add('on')});}
+  if(mc&&mn){mc.addEventListener('click',function(){mn.classList.remove('on')});}
+  var b=document.getElementById('toTop');
+  if(b){b.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'})});}
+})();
+</script>
+</body>
+</html>

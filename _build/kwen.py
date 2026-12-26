@@ -1,0 +1,281 @@
+# -*- coding: utf-8 -*-
+"""英文站内容：把 250 条英文外贸词归并为 55 个高质量产品/应用页 + 8 篇指南。"""
+
+KV = [1, 2, 5, 10, 20, 30, 50, 100]
+PKW = [1, 5, 10, 50, 100, 500]
+KFR = [1, 10, 100]
+
+# 同义根合并：页面 slug -> 关键词列表（主词在前）
+MERGE = [
+    ('pulse power supply', ['pulse power supply', 'pulsed power supply', 'pulse power source',
+                            'pulse power generator', 'pulse current power supply']),
+]
+
+APPS = [
+    ('electroplating', 'Electroplating', '6–24 V / 100 Hz–20 kHz', '5–60 A/dm²',
+     'rectangular pulse with reverse', ['Decorative and functional plating on hardware, sanitary ware and automotive parts',
+                                        'Through-hole plating in PCB and connector lines',
+                                        'Gold, silver and nickel plating on electronic components']),
+    ('anodizing', 'Anodizing', '40–600 V / 50 Hz–2 kHz', '0.5–5 A/dm²',
+     'unipolar or bipolar with ramp control', ['Type II decorative anodizing on aluminium profiles',
+                                               'Type III hard anodizing up to 60 μm',
+                                               'Colour anodizing with consistent tone from batch to batch']),
+    ('micro-arc-oxidation', 'Micro-Arc Oxidation', '0–750 V / 100–1000 Hz', '5–20 A/dm²',
+     'bipolar with arc-start current limiting', ['Wear-resistant coatings on aluminium and magnesium alloys',
+                                                 'Ceramic-like oxide layers on pistons and housings',
+                                                 'Parts where hardness above 800 HV is required']),
+    ('plasma', 'Plasma Processing', '0.3–30 kV / 1–100 kHz', '1–50 kW',
+     'nanosecond or microsecond pulses', ['Plasma cleaning before coating and bonding',
+                                          'Plasma etching and surface activation',
+                                          'Dielectric barrier discharge and ozone generation']),
+    ('sputtering', 'Sputtering', '300–1000 V / 10–350 kHz', '5–100 kW',
+     'bipolar mid-frequency with arc handling', ['Magnetron sputtering of metal and oxide films',
+                                                 'Reactive sputtering where target poisoning must be avoided',
+                                                 'Roll-to-roll and in-line coaters']),
+    ('coating', 'PVD / Coating', '0–1500 V DC or pulsed', '5–200 kW',
+     'pulsed DC with arc suppression', ['PVD and PECVD pre-treatment',
+                                        'Ion plating and arc evaporation',
+                                        'Optical and decorative hard coatings']),
+    ('water-treatment', 'Water Treatment', '0–36 V / 30 s–10 min reversal', '500–3000 A',
+     'periodic polarity reversal', ['Electrocoagulation of printing, dyeing and plating wastewater',
+                                    'Electro-oxidation of refractory organics',
+                                    'Sludge reduction and heavy-metal removal']),
+    ('electrostatic-precipitator', 'Electrostatic Precipitator', '45–80 kV peak / 50–100 Hz', '50–300 kW',
+     'negative high-voltage pulses over a DC base', ['Coal and biomass boiler flue gas cleaning',
+                                                     'High-resistivity dust where conventional DC causes back corona',
+                                                     'Cement kiln and sintering machine dust removal']),
+    ('laser', 'Laser & Photonics', '0–30 kV / 1–100 kHz', '1–50 kW',
+     'nanosecond pulses with fast rise time', ['Pulsed laser pumping and Q-switching',
+                                               'Laser marking and drilling drivers',
+                                               'Optical and photoelectric research platforms']),
+    ('ozone-generation', 'Ozone Generation', '0–20 kV / 1–20 kHz', '2–100 kW',
+     'bipolar pulses for DBD loads', ['Industrial ozone generators for water and air treatment',
+                                      'Dielectric barrier discharge reactors',
+                                      'Laboratory ozone test benches']),
+    ('hydrogen-production', 'Hydrogen Production', '0–800 V / 0–8000 A', '100–500 kW',
+     'high-current DC or pulsed DC', ['Alkaline electrolysers coupled with wind and PV',
+                                      'PEM stacks requiring fast current regulation',
+                                      'Power-to-gas pilot plants']),
+    ('battery-formation', 'Battery Formation', '0–5 V / ±0.05% FS', '5–200 kW',
+     'bidirectional with energy recovery', ['Formation and grading of Li-ion cells',
+                                            'Supercapacitor charging and testing',
+                                            'Multi-channel test benches integrated with MES']),
+    ('surface-treatment', 'Surface Treatment', '6–600 V / 50 Hz–20 kHz', '1–200 kW',
+     'pulse or pulse-reverse', ['Electropolishing of stainless steel',
+                                'Electrocleaning and pickling lines',
+                                'Phosphating and conversion coating']),
+    ('semiconductor', 'Semiconductor Equipment', '0–30 kV / 1–100 kHz', '1–50 kW',
+     'nanosecond pulses with low jitter', ['Plasma etch and deposition chamber supplies',
+                                           'Ion implantation and electrostatic chucks',
+                                           'Wafer cleaning and surface conditioning']),
+    ('medical', 'Medical & Laboratory', '0–30 kV / 1–50 kHz', '0.5–20 kW',
+     'nanosecond pulses with defined energy', ['Pulsed electric field sterilisation',
+                                               'Electroporation and cell fusion research',
+                                               'Medical device test rigs']),
+    ('cleaning', 'Industrial Cleaning', '0.5–5 kV / 13.56 MHz–1 kHz', '1–10 kW',
+     'mid-frequency pulses', ['Plasma cleaning before bonding and coating',
+                              'Ultrasonic-assisted electrochemical cleaning',
+                              'Mould and tool cleaning in place']),
+    ('electrochemistry', 'Electrochemistry', '1–600 V / 1 Hz–50 kHz', '1–200 kW',
+     'potentiostatic or galvanostatic pulses', ['Electrochemical machining and shaping',
+                                                'Electrolysis and electro-synthesis',
+                                                'Corrosion and materials research']),
+    ('flue-gas-treatment', 'Flue Gas Treatment', '0–100 kV / 50–500 Hz', '50–300 kW',
+     'nanosecond pulsed corona', ['SO2, NOx and dioxin removal',
+                                  'VOC abatement in chemical plants',
+                                  'Odour control in waste incineration']),
+    ('capacitor-charging', 'Capacitor Charging', '1–100 kV / 1–20 kJ/s', '1–100 kW',
+     'resonant charging with constant current', ['Marx generator and pulsed power drivers',
+                                                 'Electromagnetic forming and launching',
+                                                 'Flash lamp and laser capacitor banks']),
+]
+
+FEATURES = [
+    ('bipolar', 'Bipolar Pulse Power Supply', '0–600 V / 0–750 V', '100 Hz–20 kHz',
+     'positive and negative pulses with independent amplitude', ['Anodizing and micro-arc oxidation where a reverse pulse improves film density',
+                                                                 'Electroplating of complex geometries with improved throwing power',
+                                                                 'Processes that must avoid charge accumulation on the workpiece']),
+    ('unipolar', 'Unipolar Pulse Power Supply', '6–600 V', '50 Hz–20 kHz',
+     'single-polarity rectangular pulses', ['Decorative plating and anodizing lines',
+                                            'Electrocleaning and pickling',
+                                            'Cost-sensitive projects that do not need reverse pulses']),
+    ('nanosecond', 'Nanosecond Pulse Generator', '0.5–60 kV', '1–100 kHz',
+     '20–500 ns pulses, rise time below 50 ns', ['Plasma ignition and DBD reactors',
+                                                 'Pulsed electric field treatment',
+                                                 'Materials research requiring steep edges']),
+    ('microsecond', 'Microsecond Pulse Power Supply', '100 V–20 kV', '100 Hz–50 kHz',
+     '1–999 μs pulses with independent duty control', ['Electrochemical machining',
+                                                       'Plasma electrolytic oxidation',
+                                                       'Industrial cleaning and disinfection']),
+    ('programmable', 'Programmable Pulse Power Supply', '6 V–100 kV', '1 Hz–100 kHz',
+     'multi-step recipes with RS485 / Ethernet control', ['Lines that run several recipes per shift',
+                                                         'Laboratory work with logged waveforms',
+                                                         'Integration with PLC and MES']),
+    ('high-voltage', 'High Voltage Pulse Power Supply', '1–100 kV', '1–200 kW',
+     'oil-immersed or epoxy-cast high voltage section', ['Electrostatic precipitators and ESP retrofits',
+                                                         'Plasma and electron beam systems',
+                                                         'Capacitor charging and pulsed power research']),
+    ('high-frequency', 'High Frequency Pulse Power Supply', '6–400 V', '20–100 kHz',
+     'soft-switching IGBT inverter', ['Compact plating lines with limited floor space',
+                                      'Low-ripple processes such as gold and silver plating',
+                                      'Applications where transformer size matters']),
+    ('high-power', 'High Power Pulse Power Supply', '24–800 V', '50–600 kW',
+     'modular power stacks with N+1 redundancy', ['Large plating and anodizing lines',
+                                                 'Electrolysis and hydrogen production',
+                                                 'Plants that cannot stop for a single module failure']),
+    ('industrial', 'Industrial Pulse Power Supply', '6–800 V', '1–600 kW',
+     'IP21 to IP54 enclosure, forced air or water cooling', ['24/7 production lines',
+                                                             'Workshops with dust, humidity and vibration',
+                                                             'Projects requiring documented factory testing']),
+    ('modular', 'Modular Pulse Power Supply', '6–600 V', '1–600 kW',
+     'hot-swappable modules with active current sharing', ['Capacity expansion without replacing the cabinet',
+                                                          'Redundancy for continuous processes',
+                                                          'Multi-tank lines sharing one power platform']),
+    ('water-cooled', 'Water Cooled Pulse Power Supply', '6–800 V', '50–600 kW',
+     'closed-loop water cooling with flow and temperature interlocks', ['High-current plating and electrolysis',
+                                                                       'Sealed cabinets in dusty or corrosive rooms',
+                                                                       'Continuous duty above 60% of rated current']),
+    ('igbt', 'IGBT Pulse Power Supply', '6–800 V', '1–600 kW',
+     'IGBT full-bridge inverter with DSP control', ['New lines where efficiency and ripple matter',
+                                                    'Retrofits replacing thyristor rectifiers',
+                                                    'Processes requiring fast current regulation']),
+    ('rectifier', 'Pulse Rectifier Power Supply', '6–800 V', '5–600 kW',
+     'thyristor or IGBT rectifier with pulsed output stage', ['Existing rectifier rooms being upgraded',
+                                                             'High-current, low-voltage processes',
+                                                             'Plants that need both DC and pulsed modes']),
+]
+
+GUIDES = [
+    ('how-to-choose', 'How to Choose a Pulse Power Supply',
+     'A step-by-step method: calculate current from current density and area, add margin, then choose waveform, frequency and cooling.',
+     ['Current: rated current = current density × active area (both sides) × 1.2 margin.',
+      'Voltage: bath or load voltage plus cable and busbar drop; capacitive loads need peak current check.',
+      'Waveform: start with unipolar rectangular pulses unless the process needs reverse pulses.',
+      'Frequency and duty: 500 Hz–5 kHz and 20–30% duty is a common starting point for plating.',
+      'Cooling: water cooling above roughly 60% continuous load or in sealed cabinets.',
+      'Control: recipes, waveform logging and a communication interface that matches your PLC.']),
+    ('working-principle', 'Pulse Power Supply Working Principle',
+     'The mains is rectified, filtered and inverted by an IGBT bridge into a high-frequency transformer; the secondary is rectified and shaped into pulses by the output stage and control loop.',
+     ['Input stage: EMI filter, soft start, three-phase rectifier and DC bus.',
+      'Inverter: 20 kHz class IGBT bridge with current-mode control.',
+      'Transformer: ferrite or amorphous core sized for the volt-second product.',
+      'Output stage: fast diode or synchronous rectifier with an active pulse shaping network.',
+      'Control: dual loop with 50 μs sampling, recipe storage and fault logging.']),
+    ('vs-dc', 'Pulse Power Supply vs DC Power Supply',
+     'A DC supply delivers a flat current; a pulsed supply switches it on and off, which changes deposit structure, throwing power and coating density.',
+     ['Deposit quality: pulses refine grain size and reduce porosity.',
+      'Throwing power: reverse pulses dissolve peaks and improve distribution on complex parts.',
+      'Heat: duty cycle reduces average heating of the bath and the part.',
+      'Cost: a pulsed supply costs 20–60% more than a DC unit of the same rating.',
+      'When DC is enough: simple decorative plating, low value density, no waveform requirement.']),
+    ('price-list', 'Pulse Power Supply Price Guide',
+     'Prices depend on power, voltage class, waveform, cooling and enclosure. The ranges below are typical factory prices for standard configurations, FOB China.',
+     ['1–5 kW, 6–300 V: USD 1,200–4,500',
+      '5–30 kW, 6–600 V: USD 3,500–14,000',
+      '30–100 kW, 6–800 V: USD 12,000–45,000',
+      '100–300 kW, water cooled: USD 40,000–120,000',
+      '1–30 kV high voltage: add 25–50% over an equivalent low-voltage unit',
+      'Nanosecond or bipolar options: add 15–40% depending on the pulse stage']),
+    ('application', 'Pulse Power Supply Applications',
+     'Pulse supplies are used wherever the waveform changes the result: plating, anodizing, plasma, coating, water treatment, precipitators, hydrogen and battery formation.',
+     ['Plating and anodizing: grain refinement and thickness uniformity.',
+      'Plasma and coating: ignition control and arc suppression.',
+      'Environmental: electrocoagulation, ESP and flue gas treatment.',
+      'Energy: electrolysis, hydrogen and capacitor charging.',
+      'Battery: formation, grading and cycling with energy recovery.']),
+    ('datasheet', 'Pulse Power Supply Datasheet Guide',
+     'A useful datasheet states the conditions behind every number: load, duty, ambient temperature and measurement method.',
+     ['Output: voltage, current, peak current and duration.',
+      'Pulse: frequency range, duty range, rise and fall time, polarity.',
+      'Accuracy: voltage and current deviation with the calibration method.',
+      'Protection: over-voltage, over-current, short circuit, over-temperature, arc energy.',
+      'Environment: ambient temperature, humidity, altitude, IP rating, cooling water specification.']),
+    ('selection-guide', 'Pulse Power Supply Selection Guide',
+     'Match the supply to the load, not to a brochure headline: the same 100 kW unit behaves very differently on a resistive bath, a capacitive DBD reactor and an inductive magnet.',
+     ['Resistive loads (baths): current follows voltage; constant-voltage mode is usually best.',
+      'Capacitive loads (DBD, cables): peak current and rise time dominate; add slope control.',
+      'Inductive loads (coils, magnets): protect against voltage spikes and limit di/dt.',
+      'Multi-tank lines: one supply per tank, or a switching matrix if the process allows.',
+      'Future capacity: choose a cabinet that accepts one more module.']),
+    ('oem-odm', 'OEM / ODM Pulse Power Supply Manufacturing',
+     'We build pulse supplies for system integrators and brands: your label, your documentation, our power stage and control platform.',
+     ['Private label: nameplate, manual and packaging under your brand.',
+      'Custom specifications: voltage, current, waveform and interface to your protocol.',
+      'Certification support: we prepare the technical file and test records for your market.',
+      'Volume: from single units to container shipments, with a fixed production slot.',
+      'Confidentiality: NDA and no reference to your customers in our materials.']),
+]
+
+EN_CO = {
+    'name': 'Jinan Nenghua Mechanical & Electrical Equipment Co., Ltd.',
+    'short': 'Nenghua Pulse Power',
+    'addr': 'Room 1506, Building 1, Lianhe Caifu Plaza, High-tech Zone, Jinan, Shandong, China',
+    'tel': '+86-531-68684888',
+    'mobile': '+86-18766446695',
+    'email': '18766446695@163.com',
+    'hours': 'Mon–Sat 08:30–18:00 (GMT+8)',
+    'whatsapp': '+8618766446695',
+}
+
+
+def spec_rows(v, p, f, duty='5%–100%', pol='unipolar'):
+    return [('Output voltage', v), ('Output power', p), ('Pulse frequency', f),
+            ('Duty cycle', duty), ('Polarity', pol),
+            ('Efficiency', '92%–96%'), ('Ripple', '≤0.5% (≤0.1% on request)'),
+            ('Control', 'RS485 Modbus RTU, 0–10 V / 4–20 mA, Ethernet optional'),
+            ('Cooling', 'Forced air up to 30 kW, water cooling above'),
+            ('Protection', 'OVP, OCP, short circuit, over-temperature, arc energy limit')]
+
+
+def article(page):
+    """返回 (sections, faqs)，sections 为英文段落块。"""
+    name = page['h1']
+    secs = [
+        ('Overview', [
+            ('p', '%s from Jinan Nenghua is built for industrial duty: %s output, %s pulse frequency and a control platform '
+                  'that stores recipes and logs waveforms. Every unit is load-tested for four hours before shipment and '
+                  'leaves the factory with a printed waveform record.' % (name, page['v'], page['f'])),
+            ('p', 'The design target is not a headline number but repeatability: the same recipe must produce the same '
+                  'current, the same edge and the same result on the next shift. That is why the pulse stage, the '
+                  'current loop and the cooling are specified together rather than sold as separate options.'),
+        ]),
+        ('Specifications', [('table', spec_rows(page['v'], page['p'], page['f'], page.get('duty', '5%–100%'), page.get('pol', 'unipolar'))),
+                            ('p', 'Values are guaranteed at rated conditions. Peak current, frequency and duty combinations outside '
+                                  'the standard envelope are quoted as a non-standard design.')]),
+        ('How it works', [
+            ('p', 'Mains input is filtered, rectified and inverted by an IGBT bridge into a high-frequency transformer. '
+                  'The secondary is rectified and shaped by the pulse stage, and a dual-loop controller regulates voltage '
+                  'and current with 50 μs sampling. Frequency and duty are set independently, so changing the pulse width '
+                  'does not shift the average current.'),
+            ('ul', ['Rise and fall times are determined by loop inductance and cable layout, not only by the inverter.',
+                    'Capacitive loads need slope control or damping; we ask for the load capacitance before quoting.',
+                    'Each unit stores the last 200 fault records for diagnosis without a laptop.']),
+        ]),
+        ('Typical applications', [
+            ('ul', page['apps']),
+            ('p', 'If your process is not listed, send the load type, rated voltage and current, duty cycle and site conditions. '
+                  'We answer with a configuration and a price range within one working day.'),
+        ]),
+        ('Selection notes', [
+            ('p', 'Size the supply from the load, then add margin: rated current equals current density times active area '
+                  'times 1.2. For capacitive or inductive loads the peak current and the edge requirement decide the '
+                  'topology, and the cabinet size follows the cooling method.'),
+            ('table2', [['Parameter', 'Guidance'],
+                        ['Current margin', '1.2× calculated, 1.5× for reversing loads'],
+                        ['Voltage margin', '10%–15% above bath or load voltage'],
+                        ['Duty cycle', '20%–30% is a common starting point for plating'],
+                        ['Cooling', 'Water above ~60% continuous load'],
+                        ['Interface', 'Match the PLC first; add Ethernet only if the line needs it']]),
+        ]),
+    ]
+    faqs = [
+        ('What is the lead time for a %s?' % name.lower(), 'Standard ratings ship in 15–25 days; non-standard voltage, '
+         'bipolar or nanosecond versions take 25–45 days including the four-hour burn-in test.'),
+        ('Can the output be customised?', 'Yes. Voltage, current, frequency range, duty limits, enclosure and interface are '
+         'all configurable; we confirm the specification in a datasheet before production.'),
+        ('What documents come with the unit?', 'Wiring diagram, parameter table, maintenance manual, spare parts list, '
+         'factory test report and the measured waveform.'),
+        ('How is the price determined?', 'Power, voltage class, waveform, cooling and enclosure. Send the load details and '
+         'we return a price range and a preliminary datasheet.'),
+    ]
+    return secs, faqs

@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <div class="grid-lines"></div>
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">{{ co.name }} · PULSE POWER</div>
+      <h1>脉冲电源，<em>按工况定参数</em></h1>
+      <p class="hero-sub">高压、大功率、纳秒、双极性、可编程与防爆机型，1 kW–600 kW、6 V–100 kV。
+        每个栏目给出功率档位、频率与占空比、现场痛点与选型计算，参数可写进技术协议。</p>
+      <div class="hero-acts">
+        <a class="btn btn-pri" href="{{ base }}/products/">查看 {{ cats|length }} 个产品栏目</a>
+        <a class="btn btn-ghost" href="{{ base }}/contact/">提交工况，获取选型</a>
+      </div>
+      <div class="hero-stats">
+        <div><b>{{ cats|length }}</b><span>产品栏目</span></div>
+        <div><b>1–600<span> kW</span></b><span>功率覆盖</span></div>
+        <div><b>100<span> kV</span></b><span>最高输出电压</span></div>
+        <div><b>24h</b><span>技术响应</span></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="frame"><img src="{{ base }}/assets/img/{{ b_img }}.webp" alt="济南能华机电脉冲电源生产车间实拍" width="1600" height="1200" fetchpriority="high"></div>
+      <div class="glass"><b>典型交付</b>
+        <ul><li>IGBT 全桥 + 高频隔离</li><li>峰值 1.2 倍短时输出</li><li>RS485 / Modbus 联产线</li><li>水冷 / 风冷按电流选</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="trust"><div class="wrap">
+  <div class="item"><span class="ico">◈</span><div><b>参数可核验</b><span>每个栏目独立参数表</span></div></div>
+  <div class="item"><span class="ico">◈</span><div><b>按工况选型</b><span>电流密度 × 面积 × 余量</span></div></div>
+  <div class="item"><span class="ico">◈</span><div><b>出厂满载老化</b><span>4 h 记录随货交付</span></div></div>
+  <div class="item"><span class="ico">◈</span><div><b>备件与响应</b><span>常用模块常备库存</span></div></div>
+</div></section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><div class="eyebrow">PRODUCT CENTER</div><h2>产品中心：七个分组，{{ cats|length }} 个栏目</h2>
+        <p>按电压功率、频率脉宽、波形极性、控制方式、结构冷却、等级精度与整机柜体归类，每个栏目下再按关键词拆分价格、厂家、原理、接线、故障等页面。</p></div>
+      <a class="more" href="{{ base }}/products/">全部栏目 →</a>
+    </div>
+    <div class="grid-3">
+      {% for c in cats[:9] %}
+      <a class="cat-card" href="{{ base }}{{ c.url }}">
+        <img src="{{ base }}/assets/img/p/{{ c.img }}.webp" alt="{{ c.name }}" loading="lazy" width="900" height="675">
+        <div class="cc-body"><h3>{{ c.name }}</h3><p>{{ c.desc }}</p>
+          <div class="cc-meta">{{ c.group }} · 查看参数</div></div>
+      </a>
+      {% endfor %}
+    </div>
+    <div class="kw-tags" style="margin-top:22px">
+      {% for g in groups %}<a href="{{ base }}{{ g.url }}">{{ g.name }}</a>{% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><div class="eyebrow">APPLICATIONS</div><h2>应用方案：按工艺给参数</h2>
+        <p>电镀、硬质氧化、微弧氧化、等离子、真空镀膜、静电除尘、水处理、电解制氢、电池化成等场景，给出电源参数与配置建议。</p></div>
+      <a class="more" href="{{ base }}/solutions/">全部方案 →</a>
+    </div>
+    <div class="grid-3">
+      {% for s in scenes %}
+      <a class="feat" href="{{ base }}{{ s.url }}">
+        <div class="n">{{ s.prof.volt }}</div>
+        <h3>{{ s.name }}</h3>
+        <p>{{ s.prof.freq }} · {{ s.prof.duty }}</p>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><div class="eyebrow">TECH NOTES</div><h2>技术文章与选型问答</h2>
+        <p>按真实问句组织的技术资料：价格、选型、原理、接线、故障与维护，共 {{ stat.news }} 篇。</p></div>
+      <a class="more" href="{{ base }}/news/">全部文章 →</a>
+    </div>
+    <div class="grid-3">
+      {% for n in articles %}
+      <article class="news-card">
+        <span class="nc-cat">技术问答</span>
+        <a class="nc-title" href="{{ base }}{{ n.url }}">{{ n.title }}</a>
+        <p class="nc-exc">{{ n.excerpt }}…</p>
+        <div class="nc-meta"><span>{{ n.date.strftime('%Y-%m-%d') }}</span></div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="cta-strip"><div class="wrap">
+  <div>
+    <h2>把工况发给我们，24 小时内出选型与报价区间</h2>
+    <p>需要：负载类型、额定电压/电流、工作制、槽液或负载特性、现场环境温度。</p>
+  </div>
+  <div class="acts">
+    <a class="btn btn-pri" href="tel:{{ co.mobile }}">{{ co.mobile }}</a>
+    <a class="btn btn-ghost" href="mailto:{{ co.email }}">{{ co.email }}</a>
+  </div>
+</div></section>
+{% endblock %}

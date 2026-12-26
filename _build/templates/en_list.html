@@ -1,0 +1,40 @@
+{% extends "en_base.html" %}
+{% block content %}
+<section class="banner b-img-r">
+  <div class="pattern"></div>
+  <div class="wrap bp">
+    <div>
+      <div class="crumb">{% for c in crumb %}{% if c.url %}<a href="{{ base }}{{ c.url }}">{{ c.name }}</a>{% else %}<span>{{ c.name }}</span>{% endif %}<span>/</span>{% endfor %}</div>
+      <h1>{{ h1 }}</h1>
+      <p class="b-sub">{{ b_sub }}</p>
+      <div class="b-meta">{% for m in b_meta %}<span>{{ m }}</span>{% endfor %}</div>
+    </div>
+    <div class="b-img"><img src="{{ base }}/assets/img/b/{{ b_img }}.webp" alt="{{ h1 }}" width="900" height="675"></div>
+  </div>
+</section>
+<div class="layout">
+  <main>
+    <div class="grid-3">
+      {% for it in items %}
+      <a class="cat-card" href="{{ base }}{{ it.url }}">
+        <img src="{{ base }}/assets/img/p/{{ it.img }}.webp" alt="{{ it.name }}" loading="lazy" width="900" height="675">
+        <div class="cc-body"><h3>{{ it.name }}</h3><p>{{ it.desc }}</p><div class="cc-meta">{{ it.meta }}</div></div>
+      </a>
+      {% endfor %}
+    </div>
+    {% if note %}<div class="prose" style="margin-top:34px">{{ note|safe }}</div>{% endif %}
+  </main>
+  <aside class="aside">
+    <div class="aside-card">
+      <div class="ac-h"><span>Request a quotation</span></div>
+      <div class="ac-b"><p>Tell us the load and the process; we reply with a configuration, a datasheet and a price range.</p>
+        <div class="aside-tel">{{ eco.tel }}</div><p>{{ eco.mobile }} (WhatsApp)<br>{{ eco.email }}</p>
+        <a class="btn btn-pri" href="{{ base }}/en/contact/">Contact sales</a></div>
+    </div>
+    <div class="aside-card">
+      <div class="ac-h"><span>Sections</span></div>
+      <div class="ac-b aside-list">{% for s in nav_cats[:10] %}<a href="{{ base }}{{ s.url }}"><span>{{ s.name }}</span></a>{% endfor %}</div>
+    </div>
+  </aside>
+</div>
+{% endblock %}

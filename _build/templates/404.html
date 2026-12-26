@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="banner">
+  <div class="pattern"></div>
+  <div class="wrap">
+    <div class="crumb"><a href="{{ base }}/">首页</a><span>/</span><span>404</span></div>
+    <h1>页面未找到</h1>
+    <p class="b-sub">链接可能已更新。可以从产品中心、应用方案或新闻中心继续浏览。</p>
+    <div class="b-meta"><a class="btn btn-pri" href="{{ base }}/products/">产品中心</a> <a class="btn btn-ghost" href="{{ base }}/">返回首页</a></div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="banner{% if b_img %} bp{% endif %}">
+  <div class="pattern"></div>
+  <div class="wrap">
+    <div>
+      <div class="crumb">{% for c in crumb %}{% if not loop.last %}<a href="{{ base }}{{ c[1] }}">{{ c[0] }}</a><span>/</span>{% else %}<span>{{ c[0] }}</span>{% endif %}{% endfor %}</div>
+      <h1>{{ h1 }}</h1>
+      <p class="b-sub">{{ b_sub }}</p>
+      <div class="b-meta">{% for m in b_meta %}<span>{{ m }}</span>{% endfor %}<span>共 <b>{{ total }}</b> 篇</span></div>
+    </div>
+    {% if b_img %}<div class="b-img"><img src="{{ base }}/assets/img/b/{{ b_img }}.webp" alt="{{ h1 }}" width="900" height="675"></div>{% endif %}
+  </div>
+</section>
+<div class="layout">
+  <main>
+    <div class="news-list">
+      {% for n in items %}
+      <article class="news-row">
+        <div class="nc-meta"><span class="nc-cat">{{ n.cat }}</span><span>{{ n.date.strftime('%Y-%m-%d') }}</span></div>
+        <a class="nc-title" href="{{ base }}{{ n.url }}">{{ n.title }}</a>
+        <p class="nc-exc">{{ n.excerpt }}</p>
+      </article>
+      {% endfor %}
+    </div>
+  </main>
+  <aside class="aside">
+    <div class="aside-card">
+      <div class="ac-h"><span>技术咨询</span></div>
+      <div class="ac-b"><p>文章中的参数为通用区间，具体项目按工况核定。</p>
+        <div class="aside-tel">{{ co.tel }}</div><p>{{ co.mobile }}（微信同号）</p>
+        <a class="btn btn-pri" href="{{ base }}/contact/">咨询工程师</a></div>
+    </div>
+    <div class="aside-card">
+      <div class="ac-h"><span>分类</span></div>
+      <div class="ac-b aside-list">{% for c in news_cats %}<a href="{{ base }}/news/{{ c.slug }}/"><span>{{ c.name }}</span></a>{% endfor %}</div>
+    </div>
+  </aside>
+</div>
+{% endblock %}
